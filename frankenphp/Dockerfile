@@ -2,10 +2,10 @@
 # check=error=true
 
 # Latest version of php-extension-installer: https://hub.docker.com/r/mlocati/php-extension-installer/tags
-FROM mlocati/php-extension-installer:2.13.2 AS php_extension_installer
+FROM mlocati/php-extension-installer:2.13.4 AS php_extension_installer
 
 # Latest version of FrankenPHP base image: https://hub.docker.com/r/dunglas/frankenphp/tags or https://github.com/php/frankenphp/releases
-FROM dunglas/frankenphp:1.14.0-php8.4.28-trixie AS runtime
+FROM dunglas/frankenphp:1.14.1-php8.4.28-trixie AS runtime
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -21,13 +21,13 @@ ARG XDG_CACHE_HOME=/cache
 ENV XDG_CACHE_HOME="$XDG_CACHE_HOME"
 
 # Latest version of event-extension: https://pecl.php.net/package/event
-ARG PHP_EVENT_VERSION=3.2.0
+ARG PHP_EVENT_VERSION=4.0.2
 # Latest version of igbinary-extension: https://pecl.php.net/package/igbinary
 ARG PHP_IGBINARY_VERSION=3.2.17RC1
 # Latest version of redis-extension: https://pecl.php.net/package/redis
 ARG PHP_REDIS_VERSION=6.3.0
 # Latest version of amqp-extension: https://pecl.php.net/package/amqp
-ARG PHP_AMQP_VERSION=2.2.0
+ARG PHP_AMQP_VERSION=2.3.0
 
 # Default to classic mode (no workers). To enable worker mode, set:
 # FRANKENPHP_CONFIG="worker /var/www/public/index.php"
@@ -72,10 +72,10 @@ COPY files/general /
 COPY files/frankenphp /
 
 # Latest version of Composer: https://hub.docker.com/r/composer/composer/tags
-FROM composer/composer:2.11.2-bin AS composer
+FROM composer/composer:2.11.4-bin AS composer
 
 # Latest version of node: https://hub.docker.com/_/node/tags
-FROM node:26.13.1-trixie-slim AS node
+FROM node:26.15.0-trixie-slim AS node
 
 FROM runtime AS builder
 
@@ -169,7 +169,7 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 # Latest version of corepack: https://www.npmjs.com/package/corepack
-ARG COREPACK_VERSION=0.36.0
+ARG COREPACK_VERSION=0.37.0
 
 # Node.js 25+ no longer bundles corepack. npm's bin links are not copied from the node stage, and its cache goes to /tmp
 # so no root-owned files end up in npm_config_cache.
