@@ -21,13 +21,13 @@ ARG XDG_CACHE_HOME=/cache
 ENV XDG_CACHE_HOME="$XDG_CACHE_HOME"
 
 # Latest version of event-extension: https://pecl.php.net/package/event
-ARG PHP_EVENT_VERSION=3.2.0
+ARG PHP_EVENT_VERSION=4.0.2
 # Latest version of igbinary-extension: https://pecl.php.net/package/igbinary
 ARG PHP_IGBINARY_VERSION=3.2.17RC1
 # Latest version of redis-extension: https://pecl.php.net/package/redis
 ARG PHP_REDIS_VERSION=6.3.0
 # Latest version of amqp-extension: https://pecl.php.net/package/amqp
-ARG PHP_AMQP_VERSION=2.2.0
+ARG PHP_AMQP_VERSION=2.3.0
 {{ if .is_frankenphp }}
 # Default to classic mode (no workers). To enable worker mode, set:
 # FRANKENPHP_CONFIG="worker /var/www/public/index.php"
@@ -170,7 +170,7 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 # Latest version of corepack: https://www.npmjs.com/package/corepack
-ARG COREPACK_VERSION=0.36.0
+ARG COREPACK_VERSION=0.37.0
 
 # Node.js 25+ no longer bundles corepack. npm's bin links are not copied from the node stage, and its cache goes to /tmp
 # so no root-owned files end up in npm_config_cache.
