@@ -6,7 +6,7 @@ vars:
   # Latatest version of Hadolint: https://hub.docker.com/r/hadolint/hadolint/tags or https://github.com/hadolint/hadolint/releases
   HADOLINT_TAG_VERSION: v2.17.0
   # Latest version of gomplate: https://hub.docker.com/r/hairyhenderson/gomplate/tags or https://github.com/hairyhenderson/gomplate/releases
-  GOMPLATE_TAG_VERSION: v5.3.1
+  GOMPLATE_TAG_VERSION: v5.3.2
 
 # env:
 #   BUILDKIT_PROGRESS: plain
