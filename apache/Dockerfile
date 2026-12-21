@@ -5,7 +5,7 @@
 FROM mlocati/php-extension-installer:2.13.4 AS php_extension_installer
 
 # Latest version of PHP base image: https://hub.docker.com/_/php/tags
-FROM php:8.4.28-apache-trixie AS runtime
+FROM php:8.4.29-apache-trixie AS runtime
 
 ARG DEBIAN_FRONTEND=noninteractive
 
@@ -70,7 +70,7 @@ COPY files/general /
 FROM composer/composer:2.11.4-bin AS composer
 
 # Latest version of node: https://hub.docker.com/_/node/tags
-FROM node:26.15.0-trixie-slim AS node
+FROM node:26.15.1-trixie-slim AS node
 
 FROM runtime AS builder
 
