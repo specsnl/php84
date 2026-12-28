@@ -134,7 +134,7 @@ RUN --mount=type=bind,from=php_extension_installer,source=/usr/bin/install-php-e
         "$XDG_CACHE_HOME/npm" \
         "$XDG_CACHE_HOME/node" \
         "$XDG_CACHE_HOME/yarn" \
-        "$XDG_DATA_HOME/pnpm/store" \
+        "$XDG_CACHE_HOME/pnpm/store" \
         "$XDG_DATA_HOME/yarn/berry" \
     && chown -R "$USER_UID":"$USER_GID" \
         "$XDG_DATA_HOME" \
@@ -159,7 +159,7 @@ EOF
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 ENV npm_config_cache="$XDG_CACHE_HOME/npm"
-ENV PNPM_CONFIG_STORE_DIR="$XDG_DATA_HOME/pnpm/store"
+ENV PNPM_CONFIG_STORE_DIR="$XDG_CACHE_HOME/pnpm/store"
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
