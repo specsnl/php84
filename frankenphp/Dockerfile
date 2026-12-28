@@ -135,10 +135,11 @@ RUN --mount=type=bind,from=php_extension_installer,source=/usr/bin/install-php-e
     && useradd --uid "$USER_UID" --gid "$USER_GID" --create-home "$USER" --shell /bin/bash \
     && mkdir -p \
         /etc/fixuid \
+        "$XDG_CACHE_HOME/composer" \
         "$XDG_CACHE_HOME/npm" \
         "$XDG_CACHE_HOME/node" \
         "$XDG_CACHE_HOME/yarn" \
-        "$XDG_DATA_HOME/pnpm/store" \
+        "$XDG_CACHE_HOME/pnpm/store" \
         "$XDG_DATA_HOME/yarn/berry" \
     && chown -R "$USER_UID":"$USER_GID" \
         "$XDG_DATA_HOME" \
@@ -163,7 +164,7 @@ EOF
 
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 ENV npm_config_cache="$XDG_CACHE_HOME/npm"
-ENV PNPM_CONFIG_STORE_DIR="$XDG_DATA_HOME/pnpm/store"
+ENV PNPM_CONFIG_STORE_DIR="$XDG_CACHE_HOME/pnpm/store"
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
@@ -181,6 +182,8 @@ RUN node /usr/local/lib/node_modules/npm/bin/npm-cli.js install --global \
     # pnpm downloads its platform-specific binary on first run
     && pnpm --version \
     && chown -R --reference="$XDG_CACHE_HOME" "$XDG_CACHE_HOME/node" \
+    # Mode 1777, like /tmp: a new volume takes over the mode of its mount point, so any user can write to it
+    && find "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" -type d -exec chmod 1777 {} + \
     # Cleanup
     && rm -rf /tmp/*
 
